@@ -2,7 +2,6 @@
 
 **Student:** Muhammad Bakhtawar
 **Course:** Saylani Tech Bootcamps — Blockchain 8.0
-**Assignment list prepared by:** Muhammad Sameer
 
 All 21 assignments from the assignment list are in this one repository,
 with a separate top-level folder for each assignment. Each assignment folder

@@ -2,7 +2,6 @@
 
 **Student:** Muhammad Bakhtawar  
 **Course:** Saylani Tech Bootcamps — Blockchain 8.0  
-**Assignment list prepared by:** Muhammad Sameer
 
 # Assignment 13 — EIP-3009 transfer with authorization
 
