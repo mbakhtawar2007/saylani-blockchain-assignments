@@ -1,85 +1,32 @@
 # Assignment 9: Decentralized Lottery
 
-**Student:** Muhammad Bakhtawar  
-**Course:** Saylani Tech Bootcamps — Blockchain 8.0  
-
-# Assignment 9 — Decentralized lottery
+**Student:** Muhammad Bakhtawar
+**Course:** Saylani Tech Bootcamps — Blockchain 8.0
 
 ## Objective
 
-Build a lottery that accepts entry fees in test USDC. Use Chainlink
-Automation to start the draw when the entry period ends and Chainlink VRF
-to select a winner. Check the payout and open the next round.
+To make a lottery where players pay an entry fee, and after some time one winner is picked and gets all the money in the pot.
 
-## Design
+## What I made
 
-- Players call `enterLottery()`, which pulls `entryFee` of (mock) USDC via
-  `transferFrom` — the player must `approve` the lottery first.
-- `checkUpkeep` (Chainlink Automation) returns true only when the entry
-  period (`interval`) has ended, the lottery is `OPEN`, at least one player
-  entered, and the pot is non-empty.
-- `performUpkeep` flips the state to `CALCULATING` (entries are rejected
-  while calculating) and requests one random word from the VRF coordinator.
-- `rawFulfillRandomWords` (callable only by the coordinator) picks
-  `players[word % players.length]`, pays the winner the entire pot, resets
-  the player list, restarts the timer, increments the round, and reopens
-  entries for the next round.
-
-The Chainlink interfaces in `ChainlinkInterfaces09.sol` use the real
-Automation and VRF v2 function signatures, so on a testnet the contract can
-be pointed at the real Chainlink coordinator (with a funded VRF
-subscription) and registered with Chainlink Automation without code
-changes. For unit tests, two clearly labelled mocks stand in:
-
-- `MockUSDC09` — **mock** test USDC (6 decimals, permissionless mint; not
-  real USDC).
-- `MockVRFCoordinator09` — **mock** VRF coordinator. It produces no
-  verifiable randomness; tests fulfill requests with a chosen word to check
-  the payout logic deterministically.
-
-No testnet deployment was performed, so no testnet addresses/hashes exist.
-
-## Files
-
-- `src/DecentralizedLottery09.sol` — the lottery.
-- `src/ChainlinkInterfaces09.sol` — minimal real-signature
-  Chainlink Automation / VRF v2 interfaces.
-- `src/MockUSDC09.sol` — mock test USDC.
-- `src/MockVRFCoordinator09.sol` — mock VRF coordinator.
-- `test/DecentralizedLottery09.t.sol` — tests.
+- Contract: `src/DecentralizedLottery09.sol`
+- `enterLottery()` takes the entry fee from a player and adds it to the pot.
+- `checkUpkeep()` and `performUpkeep()` start picking the winner after the time interval.
+- A random number decides the winner, and the winner receives the full pot.
+- Note: the random number service and the entry token use local mocks for learning, not a real testnet deployment.
 
 ## How to run
 
 ```bash
-export PATH="$HOME/.foundry/bin:$PATH"
 cd "Assignment 9 Decentralized Lottery"
-forge test --match-path 'test/*.t.sol' -vv
-```
-
-## What the tests prove
-
-6 tests, all passing:
-
-- `test_EntryPullsFeeIntoPot` — entry fee moves into the pot, player recorded.
-- `test_CheckUpkeepFalseBeforeInterval` — upkeep is false before the entry
-  period ends (including 1 second before) and true exactly at the end.
-- `test_PerformUpkeepRevertsBeforeInterval` — draw cannot start early.
-- `test_PerformUpkeepRequestsRandomnessAndClosesEntries` — `performUpkeep`
-  emits `RequestedWinner`, state becomes `CALCULATING`, and new entries
-  revert while calculating.
-- `test_FulfillmentPaysWinnerPotAndOpensNextRound` — with 3 players and
-  word `4`, index `4 % 3 = 1` (bob) receives the whole pot; players reset,
-  round increments to 2, state is `OPEN`, timer restarted, new entries work.
-- `test_OnlyCoordinatorCanFulfill` — a non-coordinator cannot fake the VRF
-  callback.
-
-## Setup
-
-Requires [Foundry](https://book.getfoundry.sh/getting-started/installation).
-
-```bash
-forge install foundry-rs/forge-std
-forge install OpenZeppelin/openzeppelin-contracts@v5.1.0
-forge build
 forge test
 ```
+
+## Tests
+
+6 tests, all passing. They check that:
+
+- entering pulls the fee into the pot
+- the winner is not picked before the time interval
+- the winner receives the pot and a new round opens
+- only the random number service can give the result
