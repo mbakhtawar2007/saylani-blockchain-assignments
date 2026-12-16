@@ -3,7 +3,7 @@
 **Student:** Muhammad Bakhtawar
 **Course:** Saylani Tech Bootcamps — Blockchain 8.0
 
-All 21 assignments are in this one repository, with a separate folder for
+All 22 assignments are in this one repository, with a separate folder for
 each assignment. Each folder has its own README, contract code in `src/`,
 and tests in `test/`. Assignment 1 is theory only.
 
@@ -32,6 +32,7 @@ and tests in `test/`. Assignment 1 is theory only.
 | Assignment 19 Custom Stable Coin UUPS | Stable coin with an upgrade and a $1 mint fee |
 | Assignment 20 Chainlink CCIP Token Bridge | Sending tokens to another chain with CCIP |
 | Assignment 21 Custom Cross-Chain Bridge | My own simple bridge between two chains |
+| Assignment 22 Escrow Contract | Buyer locks ETH, releases it to the seller |
 
 ## How to run the tests
 
@@ -42,4 +43,4 @@ cd "Assignment 3 Fund Me"
 forge test
 ```
 
-There are 127 tests in total across Assignments 2 to 21, and all of them pass.
+There are 134 tests in total across Assignments 2 to 22, and all of them pass.
