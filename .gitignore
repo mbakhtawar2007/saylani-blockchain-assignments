@@ -1,5 +1,16 @@
-out/
-cache/
-broadcast/
-lib/
+# Foundry build artifacts and dependencies (per assignment folder)
+**/lib/
+**/out/
+**/cache/
+**/broadcast/
+
+# Environment / secrets — never commit keys
 .env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Misc
+.DS_Store

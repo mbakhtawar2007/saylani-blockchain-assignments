@@ -4,55 +4,79 @@
 **Course:** Saylani Tech Bootcamps — Blockchain 8.0
 **Assignment list prepared by:** Muhammad Sameer
 
-All 21 assignments from the assignment list, implemented as one Foundry
-project. Every assignment has its contracts in `src/assignmentXX/`, Foundry
-tests in `test/assignmentXX/`, and a write-up in `docs/assignmentXX-*.md`
-(objective, design, how to run, and what the tests prove).
+All 21 assignments from the assignment list are in this one repository,
+with a separate top-level folder for each assignment. Each assignment folder
+is an independent Foundry project (its own `foundry.toml`, `src/`, `test/`,
+and a `README.md` write-up with the objective, design, how to run, and what
+the tests prove), except Assignment 1, which is theory only.
+There is no root `foundry.toml`; run commands inside an assignment folder.
 
-**Test result: 127 tests, all passing** (`forge test`, solc 0.8.26).
+**Tests: 127 in total across Assignments 2–21** (solc 0.8.26).
 
 ## Assignments
 
-| # | Assignment | Code | Write-up |
-|---|------------|------|----------|
-| 1 | Blockchain fundamentals | — (theory) | [docs](docs/assignment01-fundamentals.md) |
-| 2 | Solidity programming | `src/assignment02/` | [docs](docs/assignment02-solidity-programming.md) |
-| 3 | Fund Me contract | `src/assignment03/` | [docs](docs/assignment03-fund-me.md) |
-| 4 | ERC-20 token | `src/assignment04/` | [docs](docs/assignment04-erc20-token.md) |
-| 5 | ERC-721 NFT | `src/assignment05/` | [docs](docs/assignment05-erc721-nft.md) |
-| 6 | NFT marketplace | `src/assignment06/` | [docs](docs/assignment06-nft-marketplace.md) |
-| 7 | Factory contract | `src/assignment07/` | [docs](docs/assignment07-factory.md) |
-| 8 | Foundry development, testing & deployment | `src/assignment08/`, `script/assignment08/` | [docs](docs/assignment08-foundry.md) |
-| 9 | Decentralized lottery (Chainlink Automation + VRF) | `src/assignment09/` | [docs](docs/assignment09-decentralized-lottery.md) |
-| 10 | Multisignature wallet (2-of-3) | `src/assignment10/` | [docs](docs/assignment10-multisig-wallet.md) |
-| 11 | EIP-191 — signed data | `src/assignment11/` | [docs](docs/assignment11-eip191-signed-data.md) |
-| 12 | EIP-712 — typed structured data | `src/assignment12/` | [docs](docs/assignment12-eip712-typed-data.md) |
-| 13 | EIP-3009 — transfer with authorization | `src/assignment13/` | [docs](docs/assignment13-eip3009-transfer-with-authorization.md) |
-| 14 | Low-level `call()` | `src/assignment14/` | [docs](docs/assignment14-low-level-call.md) |
-| 15 | `delegatecall()` | `src/assignment15/` | [docs](docs/assignment15-delegatecall.md) |
-| 16 | UUPS upgradeable proxy | `src/assignment16/` | [docs](docs/assignment16-uups-proxy.md) |
-| 17 | Wrapped Ethereum (WETH) | `src/assignment17/` | [docs](docs/assignment17-weth.md) |
-| 18 | Collateral-backed stablecoin | `src/assignment18/` | [docs](docs/assignment18-collateral-backed-stablecoin.md) |
-| 19 | $1 stablecoin-minting fee + UUPS upgrade | `src/assignment19/` | [docs](docs/assignment19-stablecoin-minting-fee-uups-upgrade.md) |
-| 20 | Chainlink CCIP token bridge | `src/assignment20/` | [docs](docs/assignment20-chainlink-ccip-token-bridge.md) |
-| 21 | Custom cross-chain bridge | `src/assignment21/` | [docs](docs/assignment21-custom-cross-chain-bridge.md) |
+| # | Assignment | Tests |
+|---|------------|-------|
+| 1 | [Assignment 1 Blockchain Fundamentals](Assignment%201%20Blockchain%20Fundamentals) | — (theory) |
+| 2 | [Assignment 2 Solidity Programming](Assignment%202%20Solidity%20Programming) | 6 |
+| 3 | [Assignment 3 Fund Me](Assignment%203%20Fund%20Me) | 9 |
+| 4 | [Assignment 4 ERC-20 Token](Assignment%204%20ERC-20%20Token) | 7 |
+| 5 | [Assignment 5 ERC-721 NFT](Assignment%205%20ERC-721%20NFT) | 5 |
+| 6 | [Assignment 6 NFT Marketplace](Assignment%206%20NFT%20Marketplace) | 6 |
+| 7 | [Assignment 7 Factory Contract](Assignment%207%20Factory%20Contract) | 5 |
+| 8 | [Assignment 8 Foundry Development](Assignment%208%20Foundry%20Development) | 4 |
+| 9 | [Assignment 9 Decentralized Lottery](Assignment%209%20Decentralized%20Lottery) | 6 |
+| 10 | [Assignment 10 Multisignature Wallet](Assignment%2010%20Multisignature%20Wallet) | 5 |
+| 11 | [Assignment 11 EIP-191 Signed Data](Assignment%2011%20EIP-191%20Signed%20Data) | 4 |
+| 12 | [Assignment 12 EIP-712 Typed Data](Assignment%2012%20EIP-712%20Typed%20Data) | 5 |
+| 13 | [Assignment 13 EIP-3009 Transfer With Authorization](Assignment%2013%20EIP-3009%20Transfer%20With%20Authorization) | 6 |
+| 14 | [Assignment 14 Low-Level Call](Assignment%2014%20Low-Level%20Call) | 5 |
+| 15 | [Assignment 15 Delegatecall](Assignment%2015%20Delegatecall) | 6 |
+| 16 | [Assignment 16 UUPS Proxy](Assignment%2016%20UUPS%20Proxy) | 6 |
+| 17 | [Assignment 17 Wrapped Ethereum](Assignment%2017%20Wrapped%20Ethereum) | 9 |
+| 18 | [Assignment 18 Collateral-Backed Stable Coin](Assignment%2018%20Collateral-Backed%20Stable%20Coin) | 10 |
+| 19 | [Assignment 19 Custom Stable Coin UUPS](Assignment%2019%20Custom%20Stable%20Coin%20UUPS) | 8 |
+| 20 | [Assignment 20 Chainlink CCIP Token Bridge](Assignment%2020%20Chainlink%20CCIP%20Token%20Bridge) | 8 |
+| 21 | [Assignment 21 Custom Cross-Chain Bridge](Assignment%2021%20Custom%20Cross-Chain%20Bridge) | 7 |
 
 ## Portal mapping
 
-The Saylani Bootcamp portal lists 17 of these as separate submissions:
-Fund Me (3), ERC-20 Token (4), ERC-721 NFT (5), Foundry Setup (8),
-Testing (8 — the test suites), MultiSigWallet (10), EIP-191 (11),
-EIP-712 (12), EIP-3009 (13), Low level call (14), Delegated Call (15),
-UUPS Proxy (16), Wrapped Ethereum (17), Stable Coin (18),
-Custom Stable Coin UUPS (19), Chain Link CCIP (20), Custom CCIP (21).
+The Saylani Bootcamp portal lists 17 of these as separate submissions.
+Each portal entry uses this repository's URL, with the description pointing
+to the exact assignment folder:
+
+| Portal entry | Folder in this repo |
+|--------------|---------------------|
+| Fund Me | [Assignment 3 Fund Me](Assignment%203%20Fund%20Me) |
+| ERC-20 Token | [Assignment 4 ERC-20 Token](Assignment%204%20ERC-20%20Token) |
+| ERC-721 NFT | [Assignment 5 ERC-721 NFT](Assignment%205%20ERC-721%20NFT) |
+| Foundry Setup | [Assignment 8 Foundry Development](Assignment%208%20Foundry%20Development) |
+| Testing | [Assignment 8 Foundry Development](Assignment%208%20Foundry%20Development) — there is no separate Testing folder; Assignment 8 covers Foundry testing (success + revert paths, local Anvil deployment, Cast state reads), and every assignment folder has its own Foundry test suite under `test/` (127 tests in total) |
+| MultiSigWallet | [Assignment 10 Multisignature Wallet](Assignment%2010%20Multisignature%20Wallet) |
+| EIP-191 | [Assignment 11 EIP-191 Signed Data](Assignment%2011%20EIP-191%20Signed%20Data) |
+| EIP-712 | [Assignment 12 EIP-712 Typed Data](Assignment%2012%20EIP-712%20Typed%20Data) |
+| EIP-3009 | [Assignment 13 EIP-3009 Transfer With Authorization](Assignment%2013%20EIP-3009%20Transfer%20With%20Authorization) |
+| Low level call | [Assignment 14 Low-Level Call](Assignment%2014%20Low-Level%20Call) |
+| Delegated Call | [Assignment 15 Delegatecall](Assignment%2015%20Delegatecall) |
+| UUPS Proxy | [Assignment 16 UUPS Proxy](Assignment%2016%20UUPS%20Proxy) |
+| Wrapped Ethereum | [Assignment 17 Wrapped Ethereum](Assignment%2017%20Wrapped%20Ethereum) |
+| Stable Coin | [Assignment 18 Collateral-Backed Stable Coin](Assignment%2018%20Collateral-Backed%20Stable%20Coin) |
+| Custom Stable Coin UUPS | [Assignment 19 Custom Stable Coin UUPS](Assignment%2019%20Custom%20Stable%20Coin%20UUPS) |
+| Chain Link CCIP | [Assignment 20 Chainlink CCIP Token Bridge](Assignment%2020%20Chainlink%20CCIP%20Token%20Bridge) |
+| Custom CCIP | [Assignment 21 Custom Cross-Chain Bridge](Assignment%2021%20Custom%20Cross-Chain%20Bridge) |
+
 Assignments 1, 2, 6, 7 and 9 are completed here as well even though the
 portal has no separate entry for them.
 
-## Setup
+## Setup (per assignment folder)
 
 Requires [Foundry](https://book.getfoundry.sh/getting-started/installation).
+From the repository root, enter the assignment folder you want to run
+(quote the folder name — it contains spaces), install dependencies there,
+then build and test:
 
 ```bash
+cd "Assignment 3 Fund Me"
 forge install foundry-rs/forge-std
 forge install OpenZeppelin/openzeppelin-contracts@v5.1.0
 forge build
@@ -60,21 +84,16 @@ forge test
 ```
 
 Dependencies used while developing: forge-std @ `429be6e`,
-OpenZeppelin Contracts `v5.1.0`, solc `0.8.26` (pinned in `foundry.toml`).
-
-Run one assignment's tests, for example:
-
-```bash
-forge test --match-path 'test/assignment03/*.t.sol' -vv
-```
+OpenZeppelin Contracts `v5.1.0`, solc `0.8.26` (pinned in each folder's
+`foundry.toml`).
 
 ## Notes on mocks and testnets
 
 - Chainlink pieces (Automation, VRF, price feeds, CCIP router) and test
   USDC/WETH are **local mocks** behind interfaces that match the real
   Chainlink signatures, so the logic is fully tested without testnet funds.
-  Each affected write-up explains exactly how the same contracts connect to
-  the real testnet services.
+  Each affected assignment README explains exactly how the same contracts
+  connect to the real testnet services.
 - Assignment 8 includes a real local Anvil deployment + Cast interaction
   transcript (labelled local) and the exact commands to run the same
   deployment script on a testnet with your own RPC URL and key.
